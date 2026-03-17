@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Untuk Kamu 💕</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --rose: #f2a7b3;
+        --rose-light: #fce8ec;
+        --rose-deep: #c97080;
+        --blush: #f9d5dc;
+        --lavender: #e8d7f5;
+        --lav-deep: #b49fcc;
+        --cream: #fff7f0;
+        --peach: #fdcfbb;
+        --mint: #d2ede9;
+        --text: #5c3d4a;
+        --text-muted: #9e7585;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Lato", sans-serif;
+        background: var(--cream);
+        color: var(--text);
+        overflow-x: hidden;
+      }
+
+      /* Floating hearts */
+      .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .fheart {
+        position: absolute;
+        font-size: 18px;
+        opacity: 0;
+        animation: floatUp 6s ease-in infinite;
+      }
+      @keyframes floatUp {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.3;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(20deg);
+          opacity: 0;
+        }
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+        background: linear-gradient(
+          160deg,
+          var(--rose-light) 0%,
+          var(--lavender) 50%,
+          var(--blush) 100%
+        );
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 30% 40%,
+            rgba(242, 167, 179, 0.3) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 70% 70%,
+            rgba(232, 215, 245, 0.4) 0%,
+            transparent 60%
+          );
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .big-heart {
+        font-size: 5rem;
+        display: block;
+        animation: heartbeat 1.5s ease-in-out infinite;
+        margin-bottom: 1.5rem;
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.12);
+        }
+      }
+
+      .hero h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.2rem, 6vw, 4rem);
+        font-weight: 600;
+        color: var(--rose-deep);
+        line-height: 1.2;
+        margin-bottom: 0.75rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1.1rem;
+        color: var(--text-muted);
+        font-weight: 300;
+        letter-spacing: 0.05em;
+        margin-bottom: 2.5rem;
+        font-style: italic;
+      }
+
+      .scroll-down {
+        display: inline-block;
+        color: var(--rose);
+        font-size: 0.85rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border: 1.5px solid var(--rose);
+        padding: 0.75rem 2rem;
+        border-radius: 50px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+      .scroll-down:hover {
+        background: var(--rose);
+        color: white;
+      }
+
+      /* Sections shared */
+      section {
+        padding: 5rem 1.5rem;
+      }
+
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.6rem, 4vw, 2.5rem);
+        text-align: center;
+        color: var(--rose-deep);
+        margin-bottom: 0.5rem;
+      }
+      .section-sub {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 3rem;
+        font-style: italic;
+      }
+
+      /* Alasan section */
+      .reasons-section {
+        background: white;
+      }
+      .reasons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1.5rem;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .reason-card {
+        background: var(--rose-light);
+        border-radius: 20px;
+        padding: 2rem 1.5rem;
+        text-align: center;
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+        cursor: default;
+        border: 1.5px solid rgba(242, 167, 179, 0.4);
+      }
+      .reason-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(201, 112, 128, 0.15);
+      }
+      .reason-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        display: block;
+      }
+      .reason-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        color: var(--rose-deep);
+        margin-bottom: 0.5rem;
+      }
+      .reason-card p {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Timeline */
+      .timeline-section {
+        background: var(--lavender);
+      }
+      .timeline {
+        max-width: 600px;
+        margin: 0 auto;
+        position: relative;
+        padding-left: 2.5rem;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(to bottom, var(--rose), var(--lav-deep));
+        border-radius: 2px;
+      }
+      .timeline-item {
+        position: relative;
+        margin-bottom: 2.5rem;
+        opacity: 0;
+        transform: translateX(-20px);
+        transition: all 0.5s ease;
+      }
+      .timeline-item.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .timeline-dot {
+        position: absolute;
+        left: -2.05rem;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        background: var(--rose);
+        border-radius: 50%;
+        border: 3px solid white;
+        box-shadow: 0 0 0 2px var(--rose);
+      }
+      .timeline-date {
+        font-size: 0.78rem;
+        color: var(--lav-deep);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.3rem;
+      }
+      .timeline-text {
+        background: white;
+        border-radius: 14px;
+        padding: 1rem 1.25rem;
+        font-size: 0.95rem;
+        color: var(--text);
+        line-height: 1.6;
+        box-shadow: 0 2px 12px rgba(180, 159, 204, 0.15);
+      }
+
+      /* Love letter */
+      .letter-section {
+        background: var(--cream);
+      }
+      .letter-wrapper {
+        max-width: 650px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 24px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 8px 40px rgba(201, 112, 128, 0.1);
+        position: relative;
+        overflow: hidden;
+      }
+      .letter-wrapper::before {
+        content: "❝";
+        position: absolute;
+        top: 1rem;
+        left: 1.5rem;
+        font-size: 5rem;
+        color: var(--rose-light);
+        font-family: "Playfair Display", serif;
+        line-height: 1;
+        pointer-events: none;
+      }
+      .letter-text {
+        font-family: "Playfair Display", serif;
+        font-size: 1.05rem;
+        line-height: 1.9;
+        color: var(--text);
+        font-style: italic;
+        position: relative;
+        z-index: 1;
+      }
+      .letter-sign {
+        margin-top: 1.5rem;
+        text-align: right;
+        font-size: 0.9rem;
+        color: var(--rose-deep);
+        font-style: normal;
+      }
+
+      /* Tulis pesan */
+      .message-section {
+        background: var(--blush);
+      }
+      .message-box {
+        max-width: 500px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 24px;
+        padding: 2rem;
+        box-shadow: 0 6px 30px rgba(201, 112, 128, 0.1);
+        text-align: center;
+      }
+      .message-display {
+        min-height: 80px;
+        background: var(--rose-light);
+        border-radius: 14px;
+        padding: 1.2rem;
+        font-family: "Playfair Display", serif;
+        font-size: 1rem;
+        color: var(--text);
+        font-style: italic;
+        line-height: 1.7;
+        margin-bottom: 1.2rem;
+        transition: all 0.4s ease;
+      }
+      .messages-btn-row {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+      .btn-love {
+        background: var(--rose);
+        color: white;
+        border: none;
+        padding: 0.65rem 1.5rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        font-family: "Lato", sans-serif;
+        letter-spacing: 0.03em;
+        transition: all 0.3s;
+      }
+      .btn-love:hover {
+        background: var(--rose-deep);
+        transform: scale(1.04);
+      }
+      .btn-outline {
+        background: transparent;
+        color: var(--rose-deep);
+        border: 1.5px solid var(--rose);
+        padding: 0.65rem 1.5rem;
+        border-radius: 50px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        font-family: "Lato", sans-serif;
+        transition: all 0.3s;
+      }
+      .btn-outline:hover {
+        background: var(--rose-light);
+      }
+
+      /* Countdown */
+      .countdown-section {
+        background: white;
+      }
+      .countdown-wrap {
+        text-align: center;
+        background: linear-gradient(135deg, var(--rose-light), var(--lavender));
+        border-radius: 24px;
+        padding: 3rem 2rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .countdown-grid {
+        display: flex;
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+      .cd-block {
+        background: white;
+        border-radius: 16px;
+        padding: 1.25rem 1.5rem;
+        min-width: 80px;
+        box-shadow: 0 4px 16px rgba(201, 112, 128, 0.1);
+      }
+      .cd-number {
+        font-family: "Playfair Display", serif;
+        font-size: 2.5rem;
+        font-weight: 600;
+        color: var(--rose-deep);
+        display: block;
+      }
+      .cd-label {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--rose-deep);
+        color: rgba(255, 255, 255, 0.85);
+        text-align: center;
+        padding: 3rem 1.5rem;
+      }
+      footer .big {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-style: italic;
+        margin-bottom: 0.5rem;
+      }
+      footer .small {
+        font-size: 0.85rem;
+        opacity: 0.7;
+      }
+
+      /* Nav */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        background: rgba(255, 247, 240, 0.85);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(242, 167, 179, 0.3);
+      }
+      nav a {
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color 0.3s;
+      }
+      nav a:hover {
+        color: var(--rose-deep);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .fade-up {
+        animation: fadeUp 0.8s ease forwards;
+      }
+      .delay-1 {
+        animation-delay: 0.2s;
+        opacity: 0;
+      }
+      .delay-2 {
+        animation-delay: 0.4s;
+        opacity: 0;
+      }
+      .delay-3 {
+        animation-delay: 0.6s;
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating hearts bg -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <nav>
+      <a href="#hero">Home</a>
+      <a href="#alasan">Alasan</a>
+      <a href="#kenangan">Kenangan</a>
+      <a href="#surat">Surat</a>
+      <a href="#countdown">Hari Kita</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <span class="big-heart fade-up">💗</span>
+        <h1 class="fade-up delay-1">Kamu adalah<br />Rumahku</h1>
+        <p class="subtitle fade-up delay-2">
+          — sebuah halaman kecil, khusus untukmu —
+        </p>
+        <a
+          class="scroll-down fade-up delay-3"
+          onclick="
+            document
+              .getElementById('alasan')
+              .scrollIntoView({ behavior: 'smooth' })
+          "
+          >Baca lebih lanjut ↓</a
+        >
+      </div>
+    </section>
+
+    <!-- ALASAN -->
+    <section class="reasons-section" id="alasan">
+      <p class="section-title">Alasanku Mencintaimu</p>
+      <p class="section-sub">
+        dan masih banyak lagi yang tidak bisa kutulis semua...
+      </p>
+      <div class="reasons-grid" id="reasonsGrid"></div>
+    </section>
+
+    <!-- KENANGAN -->
+    <section class="timeline-section" id="kenangan">
+      <p class="section-title">Kenangan Kita</p>
+      <p class="section-sub">setiap momen bersamamu adalah hadiah</p>
+      <div class="timeline" id="timelineEl"></div>
+    </section>
+
+    <!-- SURAT CINTA -->
+    <section class="letter-section" id="surat">
+      <p class="section-title">Surat Untukmu</p>
+      <p class="section-sub">yang sulit diucapkan, tapi mudah dirasakan</p>
+      <div class="letter-wrapper">
+        <p class="letter-text">
+          Aku tidak tahu bagaimana menjelaskan perasaan ini dengan kata-kata
+          yang sempurna. Tapi aku tahu satu hal — setiap harinya menjadi lebih
+          berwarna karena kamu ada. Senyummu adalah hal pertama yang aku
+          bayangkan di pagi hari, dan tawamu adalah melodi favoritku di dunia
+          ini.<br /><br />
+          Terima kasih sudah menjadi dirimu sendiri. Terima kasih sudah
+          memilihku, dan membiarkanku memilihmu juga — setiap hari, tanpa
+          terpaksa.
+        </p>
+        <p class="letter-sign">— dengan cinta yang tak punya kata-kata ✉</p>
+      </div>
+    </section>
+
+    <!-- PESAN RANDOM -->
+    <section class="message-section" id="pesan">
+      <p class="section-title">Kata Hati</p>
+      <p class="section-sub">tekan tombol untuk pesan istimewa</p>
+      <div class="message-box">
+        <div class="message-display" id="messageDisplay">
+          Klik "Kejutan!" untuk membaca kata hatiku 💕
+        </div>
+        <div class="messages-btn-row">
+          <button class="btn-love" onclick="showRandomMessage()">
+            💌 Kejutan!
+          </button>
+          <button class="btn-outline" onclick="sendHeart()">
+            💕 Kirim Cinta
+          </button>
+        </div>
+        <div
+          id="heartSent"
+          style="
+            margin-top: 0.75rem;
+            font-size: 0.85rem;
+            color: var(--rose);
+            display: none;
+            transition: all 0.3s;
+          "
+        >
+          Cintamu sudah terkirim! 💗
+        </div>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section" id="countdown">
+      <p class="section-title">Bersama Sejak</p>
+      <p class="section-sub">hitungan waktu kita</p>
+      <div class="countdown-wrap">
+        <p
+          style="
+            font-family: &quot;Playfair Display&quot;, serif;
+            font-style: italic;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+          "
+        >
+          Hari pertama kita
+        </p>
+        <p
+          style="font-size: 0.9rem; color: var(--rose-deep)"
+          id="startDateDisplay"
+        >
+          —
+        </p>
+        <div class="countdown-grid">
+          <div class="cd-block">
+            <span class="cd-number" id="cd-years">0</span
+            ><span class="cd-label">Tahun</span>
+          </div>
+          <div class="cd-block">
+            <span class="cd-number" id="cd-months">0</span
+            ><span class="cd-label">Bulan</span>
+          </div>
+          <div class="cd-block">
+            <span class="cd-number" id="cd-days">0</span
+            ><span class="cd-label">Hari</span>
+          </div>
+          <div class="cd-block">
+            <span class="cd-number" id="cd-hours">0</span
+            ><span class="cd-label">Jam</span>
+          </div>
+        </div>
+        <p
+          style="
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+          "
+        >
+          tanggal anniversary
+        </p>
+        <input
+          type="date"
+          id="dateInput"
+          style="
+            margin-top: 0.5rem;
+            border: 1.5px solid var(--rose);
+            border-radius: 12px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            color: var(--text);
+            background: white;
+            outline: none;
+            cursor: pointer;
+          "
+          oninput="updateCountdown()"
+        />
+      </div>
+    </section>
+
+    <footer>
+      <p class="big">Selalu kamu. 💕</p>
+      <p class="small">dibuat dengan seluruh rasa, khusus untukmu</p>
+    </footer>
+
+    <script>
+      // Floating hearts
+      const heartChars = ["💕", "💗", "💓", "🌸", "✨", "💝"];
+      const fh = document.getElementById("floatingHearts");
+      for (let i = 0; i < 18; i++) {
+        const h = document.createElement("div");
+        h.className = "fheart";
+        h.textContent =
+          heartChars[Math.floor(Math.random() * heartChars.length)];
+        h.style.left = Math.random() * 100 + "%";
+        h.style.animationDelay = Math.random() * 8 + "s";
+        h.style.animationDuration = 5 + Math.random() * 5 + "s";
+        h.style.fontSize = 12 + Math.random() * 14 + "px";
+        fh.appendChild(h);
+      }
+
+      // Reasons
+      const reasons = [
+        {
+          icon: "☀️",
+          title: "Senyummu",
+          text: "Bisa membuat hari terburukku jadi terasa lebih ringan.",
+        },
+        {
+          icon: "🌙",
+          title: "Kehadiranmu",
+          text: "Bahkan dalam diam, kamu membuatku merasa aman.",
+        },
+        {
+          icon: "💬",
+          title: "Suaramu",
+          text: "Bisa kudengar sepanjang hari dan tidak pernah bosan.",
+        },
+        {
+          icon: "🌸",
+          title: "Ketulusanmu",
+          text: "Kamu mencintai tanpa syarat dan tanpa perhitungan.",
+        },
+        {
+          icon: "✨",
+          title: "Caramu",
+          text: "Melihat dunia dengan cara yang selalu membuatku kagum.",
+        },
+        {
+          icon: "💕",
+          title: "Kamu",
+          text: "Cukup hanya menjadi kamu, dan itu sudah lebih dari cukup.",
+        },
+      ];
+      const rg = document.getElementById("reasonsGrid");
+      reasons.forEach((r) => {
+        rg.innerHTML += `<div class="reason-card"><span class="reason-icon">${r.icon}</span><h3>${r.title}</h3><p>${r.text}</p></div>`;
+      });
+
+      // Timeline
+      const moments = [
+        {
+          date: "Saat pertama kali",
+          text: "Kamu tersenyum padaku, dan aku tahu — ada yang berbeda.",
+        },
+        {
+          date: "Hari-hari awal",
+          text: "Pesan pagi darimu sudah cukup untuk membuatku semangat seharian.",
+        },
+        {
+          date: "Pertama kali jalan berdua",
+          text: "Waktu terasa terlalu cepat berlalu ketika bersamamu.",
+        },
+        {
+          date: "Saat aku sedih",
+          text: "Kamu ada tanpa perlu diminta. Hanya ada, dan itu sudah cukup.",
+        },
+        {
+          date: "Sekarang",
+          text: "Setiap hari bersamamu adalah favoritku. Selalu.",
+        },
+      ];
+      const tl = document.getElementById("timelineEl");
+      moments.forEach((m) => {
+        tl.innerHTML += `<div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-date">${m.date}</div><div class="timeline-text">${m.text}</div></div>`;
+      });
+
+      // Intersect observer for timeline
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          });
+        },
+        { threshold: 0.2 },
+      );
+      document
+        .querySelectorAll(".timeline-item")
+        .forEach((el) => obs.observe(el));
+
+      // Messages
+      const msgs = [
+        "Setiap kali kamu tertawa, aku jatuh cinta lagi — sedikit lebih dalam dari sebelumnya. 💗",
+        "Aku tidak butuh banyak hal di dunia ini. Cukup kamu, dan segelas teh hangat. ☕",
+        "Kamu bukan hanya seseorang yang aku cintai — kamu adalah alasanku tersenyum duluan di pagi hari. 🌸",
+        "Jika diperbolehkan, aku ingin memilihmu lagi dan lagi di setiap kehidupan yang aku jalani. ✨",
+        "Bersamamu, bahkan hal-hal biasa terasa luar biasa. 💕",
+        'Aku nggak selalu bisa berkata-kata, tapi hatiku selalu bilang "ini dia orangnya". 💝',
+        "Kamu adalah jawabanku untuk pertanyaan yang belum sempat aku tanyakan. 🌙",
+      ];
+      let msgIdx = -1;
+      function showRandomMessage() {
+        msgIdx = (msgIdx + 1) % msgs.length;
+        const d = document.getElementById("messageDisplay");
+        d.style.opacity = "0";
+        setTimeout(() => {
+          d.textContent = msgs[msgIdx];
+          d.style.opacity = "1";
+        }, 300);
+      }
+
+      function sendHeart() {
+        const s = document.getElementById("heartSent");
+        s.style.display = "block";
+        setTimeout(() => {
+          s.style.display = "none";
+        }, 3000);
+        for (let i = 0; i < 5; i++) {
+          setTimeout(() => {
+            const h = document.createElement("div");
+            h.className = "fheart";
+            h.textContent = ["💕", "💗", "💓", "💝"][
+              Math.floor(Math.random() * 4)
+            ];
+            h.style.left = 30 + Math.random() * 40 + "%";
+            h.style.bottom = "0";
+            h.style.animationDuration = "3s";
+            h.style.animationDelay = "0s";
+            fh.appendChild(h);
+            setTimeout(() => h.remove(), 3200);
+          }, i * 150);
+        }
+      }
+
+      // Countdown
+      function updateCountdown() {
+        const input = document.getElementById("dateInput").value;
+        if (!input) return;
+        const start = new Date(input);
+        const now = new Date();
+        if (start > now) return;
+
+        document.getElementById("startDateDisplay").textContent =
+          start.toLocaleDateString("id-ID", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          });
+
+        let y = now.getFullYear() - start.getFullYear();
+        let m = now.getMonth() - start.getMonth();
+        let d = now.getDate() - start.getDate();
+        if (d < 0) {
+          m--;
+          d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        }
+        if (m < 0) {
+          y--;
+          m += 12;
+        }
+
+        document.getElementById("cd-years").textContent = y;
+        document.getElementById("cd-months").textContent = m;
+        document.getElementById("cd-days").textContent = d;
+        document.getElementById("cd-hours").textContent = now.getHours();
+      }
+
+      // Set default date
+      const def = new Date();
+      def.setFullYear(def.getFullYear() - 1);
+      document.getElementById("dateInput").value = def
+        .toISOString()
+        .split("T")[0];
+      updateCountdown();
+
+      setInterval(updateCountdown, 60000);
+    </script>
+  </body>
+</html>
